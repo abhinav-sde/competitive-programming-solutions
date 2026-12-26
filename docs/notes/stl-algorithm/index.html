@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="STL/algorithm.cpp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>STL/algorithm.cpp — Contest Toolkit</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Contest Toolkit</span>
+          <span class="brand-tagline">STL · Java · Fast I/O</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/cpptricks/index.html" title="CppTricks">T1</a></li><li><a class="nav-link" href="../../tracks/javacollections/index.html" title="JavaCollections">T2</a></li><li><a class="nav-link" href="../../tracks/javatricks/index.html" title="JavaTricks">T3</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T4</a></li><li><a class="nav-link active" href="../../tracks/stl/index.html" title="STL">T5</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/cpptricks/index.html">CppTricks</a></li><li><a class="mobile-nav-link" href="../../tracks/javacollections/index.html">JavaCollections</a></li><li><a class="mobile-nav-link" href="../../tracks/javatricks/index.html">JavaTricks</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link active" href="../../tracks/stl/index.html">STL</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/stl/index.html">STL</a> / <span>STL/algorithm.cpp</span></p>
+        <article class="prose"><pre><code>/**
+ * Header: &lt;algorithm&gt;
+ * 
+ * Description:
+ * The &lt;algorithm&gt; header defines a collection of functions especially designed to be used on ranges of elements.
+ * 
+ * Key Algorithms:
+ * - sort: Sorts a range.
+ * - binary_search: Tests if a value exists in sorted range.
+ * - lower_bound: Returns iterator to first element not less than given value.
+ * - upper_bound: Returns iterator to first element greater than given value.
+ * - next_permutation: Rearranges range into next lexicographically greater permutation.
+ * - max_element / min_element: Finds largest/smallest element.
+ * - reverse: Reverses a range.
+ */
+
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v = {4, 2, 5, 1, 3};
+    
+    // 1. Sort
+    sort(v.begin(), v.end());
+    cout &lt;&lt; &quot;Sorted: &quot;;
+    for (int x : v) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl; // 1 2 3 4 5
+    
+    // 2. Binary Search (Must be sorted)
+    if (binary_search(v.begin(), v.end(), 3)) {
+        cout &lt;&lt; &quot;Found 3&quot; &lt;&lt; endl;
+    }
+    
+    // 3. Lower/Upper Bound
+    // v is {1, 2, 3, 4, 5}
+    auto lb = lower_bound(v.begin(), v.end(), 3); // &gt;= 3 -&gt; iterator to 3
+    auto ub = upper_bound(v.begin(), v.end(), 3); // &gt; 3 -&gt; iterator to 4
+    
+    cout &lt;&lt; &quot;Lower bound of 3 index: &quot; &lt;&lt; (lb - v.begin()) &lt;&lt; endl; // 2
+    cout &lt;&lt; &quot;Upper bound of 3 index: &quot; &lt;&lt; (ub - v.begin()) &lt;&lt; endl; // 3
+    
+    // 4. Min/Max Element
+    cout &lt;&lt; &quot;Min element: &quot; &lt;&lt; *min_element(v.begin(), v.end()) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Max element: &quot; &lt;&lt; *max_element(v.begin(), v.end()) &lt;&lt; endl;
+    
+    // 5. Next Permutation
+    string s = &quot;abc&quot;;
+    cout &lt;&lt; &quot;Permutations of abc:&quot; &lt;&lt; endl;
+    do {
+        cout &lt;&lt; s &lt;&lt; &quot; &quot;;
+    } while (next_permutation(s.begin(), s.end()));
+    cout &lt;&lt; endl;
+    
+    return 0;
+}
+</code></pre></article>
+        <div class="pager">
+          <a href="../readme/index.html">← Competitive Programming Solutions</a>
+          <a href="../stl-array/index.html">STL/array.cpp →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Contest Toolkit is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"CppTricks/01_UniformInitialization.cpp","track":"CppTricks","text":"/** * Topic: Uniform Initialization (C++11) * * Description: * C++11 introduced a uniform way to initialize objects using curly braces {}. * This is especially useful for STL conta","url":"../cpptricks-01-uniforminitialization/index.html"},{"title":"CppTricks/02_MacroStringizing.cpp","track":"CppTricks","text":"/** * Topic: Name of argument in macros (Stringizing) * * Description: * You can use the '#' sign in a macro to get the exact name (string representation) * of an argument passed t","url":"../cpptricks-02-macrostringizing/index.html"},{"title":"CppTricks/03_Includes.cpp","track":"CppTricks","text":"/** * Topic: Get rid of those includes! * * Description: * Instead of including multiple headers like <iostream>, <vector>, <algorithm>, etc., * you can simply use #include <bits/s","url":"../cpptricks-03-includes/index.html"},{"title":"CppTricks/04_BuiltinFunctions.cpp","track":"CppTricks","text":"/** * Topic: Hidden functions (Builtins) * * Description: * GCC provides several builtin functions that are very fast and useful for competitive programming. * These often map dire","url":"../cpptricks-04-builtinfunctions/index.html"},{"title":"CppTricks/05_VariadicFunctions.cpp","track":"CppTricks","text":"/** * Topic: Variadic Functions and Macros * * Description: * Variadic templates allow functions to accept an arbitrary number of arguments. * This is very useful for creating gene","url":"../cpptricks-05-variadicfunctions/index.html"},{"title":"CppTricks/06_RangeBasedForLoop.cpp","track":"CppTricks","text":"/** * Topic: Range-based For-loop (C++11) * * Description: * C++11 introduced a cleaner way to iterate over containers. * Instead of using iterators explicitly, you can use the ran","url":"../cpptricks-06-rangebasedforloop/index.html"},{"title":"CppTricks/07_AutoAndTie.cpp","track":"CppTricks","text":"/** * Topic: Auto, Tie, and Emplace Back * * Description: * - auto: Infers the type of a variable from its initializer. * - tie: Creates a tuple of lvalue references, useful for un","url":"../cpptricks-07-autoandtie/index.html"},{"title":"CppTricks/08_Lambdas.cpp","track":"CppTricks","text":"/** * Topic: Lambda Functions (C++11) * * Description: * Lambdas are anonymous functions that can be defined inline. * Syntax: [capture list](parameters) -> return_type { body } */","url":"../cpptricks-08-lambdas/index.html"},{"title":"CppTricks/09_MoveSemantics.cpp","track":"CppTricks","text":"/** * Topic: Move Semantics (C++11) * * Description: * std::move allows you to transfer ownership of resources (like memory) * from one object to another without copying. * This is","url":"../cpptricks-09-movesemantics/index.html"},{"title":"CppTricks/10_RawStringsAndRegex.cpp","track":"CppTricks","text":"/** * Topic: Raw Strings and Regex (C++11) * * Description: * - Raw Strings: R\"(...)\" allows you to create strings without escaping special characters like \\ or \". * - Regex: Regul","url":"../cpptricks-10-rawstringsandregex/index.html"},{"title":"CppTricks/11_UserDefinedLiterals.cpp","track":"CppTricks","text":"/** * Topic: User-defined Literals (C++11) * * Description: * Allows you to define your own suffixes for literals. * Syntax: ReturnType operator \"\" _suffix(unsigned long long) { ..","url":"../cpptricks-11-userdefinedliterals/index.html"},{"title":"CppTricks/12_FastIO.cpp","track":"CppTricks","text":"/** * Topic: Fast I/O * * Description: * In competitive programming, standard cin/cout can be slow due to synchronization * with C-style stdio. Disabling this synchronization and u","url":"../cpptricks-12-fastio/index.html"},{"title":"CppTricks/13_CustomComparators.cpp","track":"CppTricks","text":"/** * Topic: Custom Comparators * * Description: * How to write custom comparison logic for sorting and priority queues. */ #include <bits/stdc++.h> using namespace std; struct Per","url":"../cpptricks-13-customcomparators/index.html"},{"title":"CppTricks/14_BitManipulation.cpp","track":"CppTricks","text":"/** * Topic: Bit Manipulation Tricks * * Description: * Useful bitwise operations for competitive programming. */ #include <bits/stdc++.h> using namespace std; int main() { int n =","url":"../cpptricks-14-bitmanipulation/index.html"},{"title":"CppTricks/15_ModularArithmetic.cpp","track":"CppTricks","text":"/** * Topic: Modular Arithmetic * * Description: * Essential number theory utilities for competitive programming. * Used in 90% of CP problems involving large numbers and modulo op","url":"../cpptricks-15-modulararithmetic/index.html"},{"title":"CppTricks/16_StringHashing.cpp","track":"CppTricks","text":"/** * Topic: String Hashing * * Description: * Polynomial rolling hash for fast string comparison and pattern matching. * Useful for substring search, palindrome checking, and stri","url":"../cpptricks-16-stringhashing/index.html"},{"title":"CppTricks/17_BinarySearchPatterns.cpp","track":"CppTricks","text":"/** * Topic: Binary Search Patterns * * Description: * STL binary search utilities and common usage patterns. * Covers lower_bound, upper_bound, binary_search, and custom predicate","url":"../cpptricks-17-binarysearchpatterns/index.html"},{"title":"CppTricks/18_PBDS.cpp","track":"CppTricks","text":"/** * Topic: Policy-Based Data Structures (PBDS) * * Description: * GCC extension providing ordered_set and other advanced data structures. * ordered_set supports order statistics ","url":"../cpptricks-18-pbds/index.html"},{"title":"JavaCollections/ArrayDequeDemo.java","track":"JavaCollections","text":"/** * Collection: ArrayDeque * Package: java.util * * Description: * ArrayDeque is a resizable-array implementation of the Deque interface. * It is faster than Stack (which is sync","url":"../javacollections-arraydequedemo/index.html"},{"title":"JavaCollections/ArrayListDemo.java","track":"JavaCollections","text":"/** * Collection: ArrayList * Package: java.util * * Description: * ArrayList is a resizable-array implementation of the List interface. * It is equivalent to std::vector in C++. *","url":"../javacollections-arraylistdemo/index.html"},{"title":"JavaCollections/ArraysClassDemo.java","track":"JavaCollections","text":"/** * Utility: Arrays Class * Package: java.util * * Description: * This class contains various methods for manipulating arrays (such as sorting and searching). */ import java.io.*","url":"../javacollections-arraysclassdemo/index.html"},{"title":"JavaCollections/BitSetDemo.java","track":"JavaCollections","text":"/** * Utility: BitSet * Package: java.util * * Description: * This class implements a vector of bits that grows as needed. * Each component of the bit set has a boolean value. * It","url":"../javacollections-bitsetdemo/index.html"},{"title":"JavaCollections/CollectionsClassDemo.java","track":"JavaCollections","text":"/** * Utility: Collections Class * Package: java.util * * Description: * This class consists exclusively of static methods that operate on or return collections. * It contains poly","url":"../javacollections-collectionsclassdemo/index.html"},{"title":"JavaCollections/HashMapDemo.java","track":"JavaCollections","text":"/** * Collection: HashMap * Package: java.util * * Description: * HashMap is a hash table based implementation of the Map interface. * It stores key-value pairs. Keys must be uniqu","url":"../javacollections-hashmapdemo/index.html"},{"title":"JavaCollections/HashSetDemo.java","track":"JavaCollections","text":"/** * Collection: HashSet * Package: java.util * * Description: * HashSet is a collection that contains no duplicate elements. * It uses a HashMap internally. * Order is NOT guaran","url":"../javacollections-hashsetdemo/index.html"},{"title":"JavaCollections/LinkedHashMapDemo.java","track":"JavaCollections","text":"/** * Collection: LinkedHashMap * Package: java.util * * Description: * LinkedHashMap is a Hash table and linked list implementation of the Map interface. * It maintains insertion ","url":"../javacollections-linkedhashmapdemo/index.html"},{"title":"JavaCollections/LinkedHashSetDemo.java","track":"JavaCollections","text":"/** * Collection: LinkedHashSet * Package: java.util * * Description: * LinkedHashSet is a hash table and linked list implementation of the Set interface. * It maintains insertion ","url":"../javacollections-linkedhashsetdemo/index.html"},{"title":"JavaCollections/LinkedListDemo.java","track":"JavaCollections","text":"/** * Collection: LinkedList * Package: java.util * * Description: * LinkedList is a doubly-linked list implementation of the List and Deque interfaces. * It is equivalent to std::","url":"../javacollections-linkedlistdemo/index.html"},{"title":"JavaCollections/PriorityQueueDemo.java","track":"JavaCollections","text":"/** * Collection: PriorityQueue * Package: java.util * * Description: * PriorityQueue is an unbounded priority queue based on a priority heap. * Default: Min Heap (Smallest element","url":"../javacollections-priorityqueuedemo/index.html"},{"title":"JavaCollections/TreeMapDemo.java","track":"JavaCollections","text":"/** * Collection: TreeMap * Package: java.util * * Description: * TreeMap is a Red-Black tree based NavigableMap implementation. * It is sorted according to the natural ordering of","url":"../javacollections-treemapdemo/index.html"},{"title":"JavaCollections/TreeSetDemo.java","track":"JavaCollections","text":"/** * Collection: TreeSet * Package: java.util * * Description: * TreeSet is a NavigableSet based on a TreeMap (Red-Black Tree). * Elements are ordered using their natural ordering","url":"../javacollections-treesetdemo/index.html"},{"title":"JavaTricks/01_FastIOAndTemplate.java","track":"JavaTricks","text":"/** * Topic: Fast I/O and Template in Java * * Description: * Scanner is slow in Java. For competitive programming, use BufferedReader and StringTokenizer. * Also, use PrintWriter ","url":"../javatricks-01-fastioandtemplate/index.html"},{"title":"JavaTricks/02_BigIntegerBigDecimal.java","track":"JavaTricks","text":"/** * Topic: BigInteger and BigDecimal * * Description: * Java has built-in support for arbitrary-precision integers (BigInteger) * and arbitrary-precision decimal numbers (BigDeci","url":"../javatricks-02-bigintegerbigdecimal/index.html"},{"title":"JavaTricks/03_SortingAndComparators.java","track":"JavaTricks","text":"/** * Topic: Sorting and Comparators * * Description: * - Arrays.sort(): Uses Dual-Pivot Quicksort for primitives (O(N^2) worst case) and Timsort for Objects. * WARNING: Arrays.sor","url":"../javatricks-03-sortingandcomparators/index.html"},{"title":"JavaTricks/04_CollectionsFramework.java","track":"JavaTricks","text":"/** * Topic: Collections Framework * * Description: * Java provides a rich set of data structures in java.util. * - List: ArrayList (Vector equivalent), LinkedList * - Set: HashSet","url":"../javatricks-04-collectionsframework/index.html"},{"title":"JavaTricks/05_Strings.java","track":"JavaTricks","text":"/** * Topic: Strings (StringBuilder vs String) * * Description: * In Java, Strings are immutable. Concatenating strings in a loop using '+' creates * a new String object in every i","url":"../javatricks-05-strings/index.html"},{"title":"JavaTricks/06_MathAndBitManipulation.java","track":"JavaTricks","text":"/** * Topic: Math and Bit Manipulation * * Description: * Java's Integer and Long classes provide useful bit manipulation methods similar to GCC builtins. * The Math class provides","url":"../javatricks-06-mathandbitmanipulation/index.html"},{"title":"JavaTricks/07_StreamsAndLambdas.java","track":"JavaTricks","text":"/** * Topic: Streams and Lambdas (Java 8+) * * Description: * Streams allow functional-style operations on streams of elements, such as map-reduce transformations on collections. *","url":"../javatricks-07-streamsandlambdas/index.html"},{"title":"JavaTricks/08_NumberTheoryUtils.java","track":"JavaTricks","text":" /** * Topic: Number Theory Utilities * * Description: * Essential number theory helper methods for competitive programming in Java. * Includes modular arithmetic, GCD, LCM, prime ","url":"../javatricks-08-numbertheoryutils/index.html"},{"title":"JavaTricks/09_ArrayUtilities.java","track":"JavaTricks","text":" /** * Topic: Array Utilities * * Description: * Essential array manipulation tricks and utilities for Java competitive programming. * Includes initialization, copying, sorting, co","url":"../javatricks-09-arrayutilities/index.html"},{"title":"Competitive Programming Solutions","track":"Overview","text":"# Competitive Programming Solutions Welcome to the Competitive Programming Solutions repository. This guide is a language toolkit for contests: C++ STL, C++ tricks, Java collection","url":"../readme/index.html"},{"title":"STL/algorithm.cpp","track":"STL","text":"/** * Header: <algorithm> * * Description: * The <algorithm> header defines a collection of functions especially designed to be used on ranges of elements. * * Key Algorithms: * - ","url":"./index.html"},{"title":"STL/array.cpp","track":"STL","text":"/** * Container: Array * Header: <array> * * Description: * std::array is a container that encapsulates fixed size arrays. * It combines the performance of a C-style array with the","url":"../stl-array/index.html"},{"title":"STL/bitset.cpp","track":"STL","text":"/** * Container: Bitset * Header: <bitset> * * Description: * std::bitset stores bits (elements with only two possible values: 0 or 1). * It optimizes space allocation such that ea","url":"../stl-bitset/index.html"},{"title":"STL/datatypes.cpp","track":"STL","text":"/** * Topic: Data Types in C++ * * Description: * Understanding data types and their sizes/ranges is crucial in competitive programming * to avoid overflow and memory limit exceede","url":"../stl-datatypes/index.html"},{"title":"STL/deque.cpp","track":"STL","text":"/** * Container: Deque (Double-ended Queue) * Header: <deque> * * Description: * std::deque (double-ended queue) is an indexed sequence container that allows fast insertion * and d","url":"../stl-deque/index.html"},{"title":"STL/functional.cpp","track":"STL","text":"/** * Header: <functional> * * Description: * Function objects, functors, std::function, and std::bind. * Used for passing functions as arguments and custom behavior. */ #include <","url":"../stl-functional/index.html"},{"title":"STL/inbuiltfunc.cpp","track":"STL","text":"/** * Topic: Builtin Functions * * Description: * GCC provides a set of builtin functions that map directly to hardware instructions. * These are extremely fast and useful for bit ","url":"../stl-inbuiltfunc/index.html"},{"title":"STL/Includes.cpp","track":"STL","text":"/** * Topic: Includes and Headers * * Description: * Understanding which header to include for which functionality is important, * although <bits/stdc++.h> covers everything. * * C","url":"../stl-includes/index.html"},{"title":"STL/iterators.cpp","track":"STL","text":"/** * Topic: Advanced Iterators * * Description: * Iterator utilities: next(), prev(), advance(), reverse iterators, * and iterator invalidation rules. */ #include <iostream> #incl","url":"../stl-iterators/index.html"},{"title":"STL/list.cpp","track":"STL","text":"/** * Container: List * Header: <list> * * Description: * std::list is a doubly linked list. * Unlike vector, it allows fast insertion and deletion anywhere in the container (O(1))","url":"../stl-list/index.html"},{"title":"STL/macros.cpp","track":"STL","text":"/** * Topic: Macros * * Description: * Macros are text substitutions handled by the preprocessor. * They are widely used in CP to shorten code and type less. * * Common Macros: * -","url":"../stl-macros/index.html"},{"title":"STL/map.cpp","track":"STL","text":"/** * Container: Map * Header: <map> * * Description: * std::map is an associative container that stores elements in key-value pairs. * Keys are unique and sorted. * Implementation","url":"../stl-map/index.html"},{"title":"STL/multimap.cpp","track":"STL","text":"/** * Container: Multimap * Header: <map> * * Description: * std::multimap is an associative container that contains a sorted list of key-value pairs. * Unlike std::map, multiple e","url":"../stl-multimap/index.html"},{"title":"STL/multiset.cpp","track":"STL","text":"/** * Container: Multiset * Header: <set> * * Description: * std::multiset is an associative container that contains a sorted set of objects of type Key. * Unlike std::set, multipl","url":"../stl-multiset/index.html"},{"title":"STL/numeric.cpp","track":"STL","text":"/** * Header: <numeric> * * Description: * The <numeric> header includes numeric operations on values in ranges. * * Key Functions: * - accumulate: Sums up a range. * - iota: Fills","url":"../stl-numeric/index.html"},{"title":"STL/pair.cpp","track":"STL","text":"/** * Container: Pair * Header: <utility> * * Description: * std::pair is a simple container that consists of two data elements or objects. * - The first element is referenced as '","url":"../stl-pair/index.html"},{"title":"STL/priority_queue.cpp","track":"STL","text":"/** * Container: Priority Queue * Header: <queue> * * Description: * std::priority_queue is a container adapter that provides constant time lookup of the largest * (by default) ele","url":"../stl-priority-queue/index.html"},{"title":"STL/queue.cpp","track":"STL","text":"/** * Container: Queue * Header: <queue> * * Description: * std::queue is a container adapter that gives the programmer the functionality of a queue. * Specifically, it is a FIFO (","url":"../stl-queue/index.html"},{"title":"STL/set.cpp","track":"STL","text":"/** * Container: Set * Header: <set> * * Description: * std::set is an associative container that stores unique elements following a specific order. * Implementation is usually a R","url":"../stl-set/index.html"},{"title":"STL/stack.cpp","track":"STL","text":"/** * Container: Stack * Header: <stack> * * Description: * std::stack is a container adapter that gives the programmer the functionality of a stack. * Specifically, it is a LIFO (","url":"../stl-stack/index.html"},{"title":"STL/string.cpp","track":"STL","text":"/** * Header: <string> * * Description: * Comprehensive guide to C++ string operations and common patterns. * Strings are extensively used in competitive programming. */ #include <","url":"../stl-string/index.html"},{"title":"STL/tuple.cpp","track":"STL","text":"/** * Container: Tuple * Header: <tuple> * * Description: * std::tuple is a generalization of std::pair. It can hold a fixed number of elements * of different types. * * Key Operat","url":"../stl-tuple/index.html"},{"title":"STL/unordered_map.cpp","track":"STL","text":"/** * Container: Unordered Map * Header: <unordered_map> * * Description: * std::unordered_map is an associative container that contains key-value pairs with unique keys. * Search,","url":"../stl-unordered-map/index.html"},{"title":"STL/unordered_set.cpp","track":"STL","text":"/** * Container: Unordered Set * Header: <unordered_set> * * Description: * std::unordered_set is an associative container that contains a set of unique objects of type Key. * Sear","url":"../stl-unordered-set/index.html"},{"title":"STL/Vector.cpp","track":"STL","text":"/** * Container: Vector * Header: <vector> * * Description: * std::vector is a dynamic array that can resize itself automatically when an element is inserted or deleted. * It provi","url":"../stl-vector/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
